@@ -1,0 +1,181 @@
+{
+  "groups": [
+    {
+      "name": "auth",
+      "type": "tz.go.uaa.application.config.AuthorizationProperties",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties"
+    },
+    {
+      "name": "auth.config",
+      "type": "tz.go.uaa.application.config.AuthorizationProperties$Config",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties"
+    },
+    {
+      "name": "auth.token",
+      "type": "tz.go.uaa.application.config.AuthorizationProperties$Token",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties"
+    },
+    {
+      "name": "auth.token.oauth2",
+      "type": "tz.go.uaa.application.config.AuthorizationProperties$Oauth2",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Token"
+    },
+    {
+      "name": "auth.token.session",
+      "type": "tz.go.uaa.application.config.AuthorizationProperties$UserSession",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Token"
+    },
+    {
+      "name": "custom.graphql",
+      "type": "tz.go.uaa.application.config.graphQL.GraphQLProperties",
+      "sourceType": "tz.go.uaa.application.config.graphQL.GraphQLProperties"
+    },
+    {
+      "name": "custom.graphql.execution",
+      "type": "tz.go.uaa.application.config.graphQL.GraphQLProperties$Execution",
+      "sourceType": "tz.go.uaa.application.config.graphQL.GraphQLProperties"
+    },
+    {
+      "name": "custom.graphql.introspection",
+      "type": "tz.go.uaa.application.config.graphQL.GraphQLProperties$Introspection",
+      "sourceType": "tz.go.uaa.application.config.graphQL.GraphQLProperties"
+    },
+    {
+      "name": "custom.graphql.query-mutation",
+      "type": "tz.go.uaa.application.config.graphQL.GraphQLProperties$QueryMutation",
+      "sourceType": "tz.go.uaa.application.config.graphQL.GraphQLProperties"
+    },
+    {
+      "name": "rate-limit",
+      "type": "tz.go.uaa.application.config.rateLimit.RateLimitProperties",
+      "sourceType": "tz.go.uaa.application.config.rateLimit.RateLimitProperties"
+    },
+    {
+      "name": "rate-limit.global-rule",
+      "type": "tz.go.uaa.application.config.rateLimit.RateLimitProperties$Rule",
+      "sourceType": "tz.go.uaa.application.config.rateLimit.RateLimitProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "auth.config.l-o-c-k-o-u-t-t-i-m-e-i-n-m-i-n-u-t-e-s",
+      "type": "java.lang.Integer",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Config",
+      "defaultValue": 15
+    },
+    {
+      "name": "auth.config.m-a-x-l-o-g-i-n-a-t-t-e-m-p-t-s",
+      "type": "java.lang.Integer",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Config",
+      "defaultValue": 5
+    },
+    {
+      "name": "auth.config.p-a-s-s-w-o-r-d-r-e-s-e-t-l-i-f-e-s-p-a-n-i-n-h-o-u-r-s",
+      "type": "java.lang.Integer",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Config",
+      "defaultValue": 2
+    },
+    {
+      "name": "auth.token.oauth2.access-token-time-to-live",
+      "type": "java.time.Duration",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Oauth2",
+      "defaultValue": "30m"
+    },
+    {
+      "name": "auth.token.oauth2.authorization-server-issuer",
+      "type": "java.lang.String",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Oauth2"
+    },
+    {
+      "name": "auth.token.oauth2.client-secret-expire-time-in-days",
+      "type": "java.lang.Integer",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Oauth2",
+      "defaultValue": 90
+    },
+    {
+      "name": "auth.token.oauth2.redirect-uri",
+      "type": "java.lang.String",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Oauth2"
+    },
+    {
+      "name": "auth.token.oauth2.refresh-token-time-to-live",
+      "type": "java.time.Duration",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Oauth2",
+      "defaultValue": "60m"
+    },
+    {
+      "name": "auth.token.oauth2.reuse-refresh-tokens",
+      "type": "java.lang.Boolean",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$Oauth2",
+      "defaultValue": false
+    },
+    {
+      "name": "auth.token.session.active-session-invalidated-on-new-login",
+      "type": "java.lang.Boolean",
+      "sourceType": "tz.go.uaa.application.config.AuthorizationProperties$UserSession",
+      "defaultValue": true
+    },
+    {
+      "name": "custom.graphql.execution.timeout",
+      "type": "java.time.Duration",
+      "sourceType": "tz.go.uaa.application.config.graphQL.GraphQLProperties$Execution",
+      "defaultValue": "60s"
+    },
+    {
+      "name": "custom.graphql.introspection.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "tz.go.uaa.application.config.graphQL.GraphQLProperties$Introspection",
+      "defaultValue": false
+    },
+    {
+      "name": "custom.graphql.query-mutation.max-complexity",
+      "type": "java.lang.Integer",
+      "sourceType": "tz.go.uaa.application.config.graphQL.GraphQLProperties$QueryMutation",
+      "defaultValue": 100
+    },
+    {
+      "name": "custom.graphql.query-mutation.max-depth",
+      "type": "java.lang.Integer",
+      "sourceType": "tz.go.uaa.application.config.graphQL.GraphQLProperties$QueryMutation",
+      "defaultValue": 20
+    },
+    {
+      "name": "rate-limit.cache-ttl-minutes",
+      "type": "java.lang.Long",
+      "sourceType": "tz.go.uaa.application.config.rateLimit.RateLimitProperties",
+      "defaultValue": 10
+    },
+    {
+      "name": "rate-limit.global-rule.capacity",
+      "type": "java.lang.Long",
+      "sourceType": "tz.go.uaa.application.config.rateLimit.RateLimitProperties$Rule",
+      "defaultValue": 100
+    },
+    {
+      "name": "rate-limit.global-rule.refill-duration-seconds",
+      "type": "java.lang.Long",
+      "sourceType": "tz.go.uaa.application.config.rateLimit.RateLimitProperties$Rule",
+      "defaultValue": 60
+    },
+    {
+      "name": "rate-limit.global-rule.refill-tokens",
+      "type": "java.lang.Long",
+      "sourceType": "tz.go.uaa.application.config.rateLimit.RateLimitProperties$Rule",
+      "defaultValue": 100
+    },
+    {
+      "name": "rate-limit.global-rule.uri-list",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "tz.go.uaa.application.config.rateLimit.RateLimitProperties$Rule"
+    },
+    {
+      "name": "rate-limit.uri-rules",
+      "type": "java.util.List<tz.go.uaa.application.config.rateLimit.RateLimitProperties$Rule>",
+      "sourceType": "tz.go.uaa.application.config.rateLimit.RateLimitProperties"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}

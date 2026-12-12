@@ -1,0 +1,122 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  compression:
+    enabled: true
+    min-response-size: 2KB
+    mime-types: application/json
+  http2:
+    enabled: true
+
+spring:
+  application:
+    name: Starter Application
+    version: ${APP_VERSION:0.01}
+    group: Authentication
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:sport}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:eG@_2020}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}   # validate | update | create | create-drop
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: never
+
+  profiles:
+    active: ${ACTIVE_PROFILE:dev}
+
+  security:
+    user:
+      name: admin
+      password: admin@1234
+      roles: [ "ADMIN" ]
+    oauth2:
+      authorizationserver:
+        issuer: ${AUTH_SERVER_ISSUER_URL:http://localhost}:${PORT:8080}
+  threads:
+    virtual:
+      enabled: true
+  main:
+    lazy-initialization: ${LAZY_INIT:true}
+
+logging:
+  level:
+    org.springframework.security: debug
+
+auth:
+  config:
+    lockout-time-in-minutes: ${LOCKOUT_TIME_MIN:15}
+    max-login-attempts: ${MAX_LOGIN_ATTEMPTS:5}
+    password-reset-lifespan-in-hours: ${PASS_RESET_TOKEN_LIFE_HRS:2}
+  token:
+    oauth2:
+      redirect-uri: ${OAUTH2_REDIRECT_URI:http://localhost:8080}
+      access-token-time-to-live: ${ACCESS_TOKEN_TIME_2_LIVE:2h}
+      client-secret-expire-time-in-days: ${CLIENT_SECRET_EXPIRY_DAYS:90}
+      refresh-token-time-to-live: ${REFRESH_TOKEN_TIME_2_LIVE:24h}
+      reuse-refresh-tokens: ${REUSE_REFRESH_TOKEN:false}
+      authorization-server-issuer: ${AUTH_SERVER_ISSUER:http://localhost:8080}
+    session:
+      active-session-invalidated-on-new-login: ${INVALIDATE_ACTIVE_SESSION_ON_LOGIN:true}
+
+rate-limit:
+  cache-ttl-minutes: ${RATE_LIMIT_CACHE_TTL_MIN:10}
+  global-rule:
+    capacity: ${RATE_LIMIT_GLOBAL_CAPACITY:100}
+    refill-duration-seconds: ${RATE_LIMIT_GLOBAL_REFILL_DURATION_SEC:60}
+    refill-tokens: ${RATE_LIMIT_GLOBAL__REFILL_TOKENS:100}
+  uri-rules[0]:
+    uri-list:
+      - '/v1/**'
+      - '/v2/**'
+      - '/oauth2/**'
+    capacity: 100
+    refill-tokens: 100
+    refill-duration-seconds: 60
+
+  uri-rules[1]:
+    uri-list:
+      - '/auth/**'
+    capacity: 20
+    refill-tokens: 20
+    refill-duration-seconds: 60
+
+graphql:
+  spqr:
+    gui:
+      enabled: ${GRAPHQL_GUI:true}
+      page-title: GraphQL Playground
+      endpoint: ${GRAPHQL_GUI_URI:ui}
+    max-complexity: ${GRAPHQL_MAX_COMPLEXITY:20}
+custom:
+  graphql:
+    introspection:
+      enabled: ${GRAPHQL_INTROSPECTION:true}
+    query-mutation:
+      max-depth: ${GRAPHQL_MAX_DEPTH:20}
+      max-complexity: ${GRAPHQL_MAX_COMPLEXITY:100}
+    execution:
+      timeout: 60s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        exclude: '*'
+  health:
+    ldap:
+      enabled: false
+
+front-end:
+  url: ${FRONT_END_URL:http://localhost:4200}

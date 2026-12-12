@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Authorize Access — eGA-SSO Auth</title>
+    <link rel="stylesheet" th:href="@{/css/consent.css}"/>
+</head>
+<body>
+<div class="consent-wrapper">
+    <div class="consent-card">
+
+        <!-- Header -->
+        <div class="consent-header">
+            <div class="logo">
+                <span class="logo-icon">&#9670;</span>
+                <span class="logo-text">eGA-SSO Auth</span>
+            </div>
+            <span class="app-name" th:text="${clientId}"></span>
+            <h1 class="consent-title">Authorize access</h1>
+            <p class="consent-subtitle">
+                Review the permissions below and approve only what you're
+                comfortable sharing.
+            </p>
+            <div class="user-badge">
+                <div class="user-avatar" th:text="${userInitial}"></div>
+                <span th:text="${principal}"></span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="scopes-label">Requested permissions</p>
+
+        <!-- Approve form -->
+        <form th:action="@{/oauth2/authorize}" method="post">
+            <input type="hidden" name="client_id" th:value="${clientId}"/>
+            <input type="hidden" name="state"     th:value="${state}"/>
+
+            <div class="scope-list">
+                <label th:each="scope : ${scopes}" class="scope-item">
+                    <span class="scope-icon" th:utext="${scope.icon()}"></span>
+                    <div class="scope-info">
+                        <div class="scope-name" th:text="${scope.name()}"></div>
+                        <div class="scope-desc" th:text="${scope.desc()}"></div>
+                    </div>
+                    <input type="checkbox"
+                           name="scope"
+                           th:value="${scope.name()}"
+                           checked="checked"/>
+                </label>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn-approve">
+                    Approve &amp; continue
+                </button>
+            </div>
+        </form>
+
+        <!-- Deny form -->
+        <form th:action="@{/oauth2/authorize}" method="post"
+              style="margin-top: 10px;">
+            <input type="hidden" name="client_id" th:value="${clientId}"/>
+            <input type="hidden" name="state"     th:value="${state}"/>
+            <button type="submit" class="btn-deny">Deny</button>
+        </form>
+
+        <p class="consent-note">
+            You can revoke this permission at any time from your account settings.
+        </p>
+    </div>
+    <p class="footer-text">Secured by eGA-SSO Authorization Server</p>
+</div>
+</body>
+</html>
